@@ -1,19 +1,18 @@
 <script setup lang="ts">
+import { resolveLink } from '@/utils/link'
+
 withDefaults(
   defineProps<{
     href: string
-    external?: boolean
     tone?: 'quiet' | 'muted'
   }>(),
-  { external: false, tone: 'muted' },
+  { tone: 'muted' },
 )
 </script>
 
 <template>
   <a
-    :href="href"
-    :target="external ? '_blank' : undefined"
-    :rel="external ? 'noopener noreferrer' : undefined"
+    v-bind="resolveLink(href)"
     class="underline decoration-border decoration-dashed underline-offset-4 transition-colors hover:text-brand-primary hover:decoration-brand-primary"
     :class="tone === 'muted' ? 'text-foreground-muted' : 'text-inherit'"
   >

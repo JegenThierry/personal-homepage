@@ -21,7 +21,7 @@ import { repository } from '@/data/repository'
 
     <p class="mt-6 text-mono-meta text-foreground-subtle">
       // more on
-      <TextLink :href="repository.baseUrl" external tone="muted">
+      <TextLink :href="repository.baseUrl" tone="muted">
         {{ repository.base }}
       </TextLink>
     </p>

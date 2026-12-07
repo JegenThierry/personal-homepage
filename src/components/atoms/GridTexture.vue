@@ -4,7 +4,7 @@ withDefaults(
     grid?: boolean
     glow?: boolean
   }>(),
-  { grid: true, glow: false },
+  { grid: true },
 )
 </script>
 

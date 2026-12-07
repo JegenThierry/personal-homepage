@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import CyberFrame from '@/components/atoms/CyberFrame.vue'
 
-export interface ReadoutLine {
+interface ReadoutLine {
   key: string
   value: string
 }

@@ -1,4 +1,4 @@
-import type { MailAddress } from '@/utils/email'
+import type { MailAddress } from '@/utils/link'
 
 export interface SocialLink {
   label: string

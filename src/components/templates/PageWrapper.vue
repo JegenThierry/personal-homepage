@@ -1,10 +1,5 @@
-<script setup lang="ts"></script>
-
 <template>
-  <div
-    id="top"
-    class="relative min-h-screen bg-background text-foreground antialiased selection:bg-selection selection:text-selection-foreground"
-  >
+  <div id="top" class="relative min-h-screen">
     <a
       href="#content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:border focus:border-border focus:bg-surface-raised focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-foreground"

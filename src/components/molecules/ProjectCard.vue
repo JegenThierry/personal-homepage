@@ -4,19 +4,16 @@ import TechTag from '@/components/atoms/TechTag.vue'
 import CyberLink from '@/components/atoms/CyberLink.vue'
 import type { Project } from '@/data/projects'
 
-withDefaults(
-  defineProps<{
-    project: Project
-    flip?: boolean
-  }>(),
-  { flip: false },
-)
+defineProps<{
+  project: Project
+  flip?: boolean
+}>()
 </script>
 
 <template>
   <article class="group grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
     <ProjectImage
-      :project-image="project?.screenshot"
+      :project-image="project.screenshot"
       :project-name="project.name"
       :class="{ 'lg:order-2': flip }"
     />

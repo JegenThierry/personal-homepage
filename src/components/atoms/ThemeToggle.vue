@@ -11,13 +11,10 @@ const { state, next } = useCycleList(['auto', 'light', 'dark'] as const, {
   initialValue: mode,
 })
 
+// useColorMode persists the choice and keeps the dark/light classes on
+// <html> in sync (including auto -> system resolution).
 watchEffect(() => {
   mode.value = state.value
-  const isDark =
-    state.value === 'dark' ||
-    (state.value === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)
-  document.documentElement.classList.toggle('dark', isDark)
-  document.documentElement.classList.toggle('light', !isDark)
 })
 
 const icons = { auto: IconMonitor, light: IconSun, dark: IconMoon }

@@ -1,29 +1,19 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
-import { buildMailto } from '@/utils/email'
-import type { MailAddress } from '@/utils/email'
+import { resolveLink } from '@/utils/link'
+import type { MailAddress } from '@/utils/link'
 
 const props = defineProps<{
   href: string
   mail?: MailAddress
 }>()
 
-const isExternal = computed(
-  () =>
-    !props.href.startsWith('mailto:') && !props.href.startsWith('#') && !props.href.startsWith('/'),
-)
-
-const target = computed(() => {
-  if (props.mail) return buildMailto(props.mail)
-  return props.href
-})
+const link = computed(() => resolveLink(props.href, props.mail))
 </script>
 
 <template>
   <a
-    :href="target"
-    :target="isExternal ? '_blank' : undefined"
-    :rel="isExternal ? 'noopener noreferrer' : undefined"
+    v-bind="link"
     class="group inline-flex items-center gap-1 text-foreground-muted transition-colors duration-200 hover:text-brand-primary"
   >
     <span aria-hidden="true" class="font-mono text-brand-primary">[</span>

@@ -1,22 +1,15 @@
 <script setup lang="ts">
 import type { SocialLink } from '@/data/site'
-import { buildMailto } from '@/utils/email'
+import { resolveLink } from '@/utils/link'
 
 defineProps<{
   link: SocialLink
 }>()
-
-const isMailLink = (link: SocialLink) => link.href.startsWith('mailto:')
-
-const resolveHref = (link: SocialLink) =>
-  isMailLink(link) && link.parts ? buildMailto(link.parts) : link.href
 </script>
 
 <template>
   <a
-    :href="resolveHref(link)"
-    :target="isMailLink(link) ? undefined : '_blank'"
-    :rel="isMailLink(link) ? undefined : 'noopener noreferrer'"
+    v-bind="resolveLink(link.href, link.parts)"
     class="group flex items-center justify-between gap-4 border-b border-dashed border-border py-4 last:border-b-0"
   >
     <span class="flex items-center gap-4">
