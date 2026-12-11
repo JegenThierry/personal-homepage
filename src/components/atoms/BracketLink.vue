@@ -14,7 +14,7 @@ const link = computed(() => resolveLink(props.href, props.mail))
 <template>
   <a
     v-bind="link"
-    class="group inline-flex items-center gap-1 text-foreground-muted transition-colors duration-200 hover:text-brand-primary"
+    class="group inline-flex items-baseline gap-1 text-foreground transition-colors duration-200 hover:text-brand-primary"
   >
     <span aria-hidden="true" class="font-mono text-brand-primary">[</span>
     <span

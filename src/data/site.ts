@@ -34,7 +34,7 @@ const kofi: SocialLink = {
 
 const email: SocialLink = {
   label: 'email',
-  handle: 'thierryjegen [at] gmail',
+  handle: 'thierryjegen at gmail.com',
   href: 'mailto:',
   parts: { user: 'thierryjegen', domain: 'gmail.com' },
 }
