@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const navItems = [
-  { label: 'profile', href: '#profile' },
   { label: 'projects', href: '#projects' },
   { label: 'stack', href: '#stack' },
   { label: 'about', href: '#about' },
@@ -9,12 +8,12 @@ const navItems = [
 </script>
 
 <template>
-  <nav aria-label="Sections" class="flex items-center gap-4 sm:gap-6">
+  <nav aria-label="Sections" class="flex items-center gap-6">
     <a
       v-for="item in navItems"
       :key="item.label"
       :href="item.href"
-      class="text-mono-meta text-foreground-muted underline decoration-transparent decoration-dashed underline-offset-4 transition-colors hover:text-brand-primary hover:decoration-border"
+      class="text-sm text-foreground-muted underline decoration-transparent decoration-dashed underline-offset-4 transition-colors hover:text-foreground hover:decoration-brand-primary"
     >
       {{ item.label }}
     </a>

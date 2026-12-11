@@ -13,13 +13,15 @@ defineProps<{
       <h3 class="font-display text-xl font-bold tracking-tight text-foreground">
         {{ skill.title }}
       </h3>
-      <p class="text-sm leading-relaxed text-foreground-muted">
+      <p class="leading-relaxed text-foreground-muted">
         {{ skill.description }}
       </p>
     </div>
 
-    <div class="mt-auto flex flex-wrap gap-2 border-t border-dashed border-border pt-4">
-      <TechTag v-for="keyword in skill.keywords" :key="keyword" :label="keyword" />
-    </div>
+    <ul class="mt-auto flex flex-wrap gap-2" :aria-label="`${skill.title} technologies`">
+      <li v-for="keyword in skill.keywords" :key="keyword">
+        <TechTag :label="keyword" />
+      </li>
+    </ul>
   </div>
 </template>

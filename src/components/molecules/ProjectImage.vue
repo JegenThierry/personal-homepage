@@ -1,29 +1,23 @@
 <script setup lang="ts">
-import CyberFrame from '@/components/atoms/CyberFrame.vue'
-import GridTexture from '@/components/atoms/GridTexture.vue'
-
-defineProps<{
-  projectImage?: string
-  projectName: string
-}>()
+withDefaults(
+  defineProps<{
+    projectImage: string
+    projectName: string
+    focus?: 'top' | 'center'
+  }>(),
+  { focus: 'top' },
+)
 </script>
 
 <template>
-  <CyberFrame class="bg-surface-muted">
-    <GridTexture />
-    <div class="relative aspect-video overflow-hidden">
-      <img
-        v-if="projectImage"
-        :src="projectImage"
-        :alt="`Screenshot of ${projectName}`"
-        loading="lazy"
-        decoding="async"
-        class="h-full w-full object-cover object-top grayscale transition duration-500 motion-safe:group-hover:scale-[1.02] group-hover:grayscale-0"
-      />
-
-      <div v-else class="flex h-full w-full items-center justify-center">
-        <span class="text-mono-tag text-foreground-subtle"> no signal // screenshot pending </span>
-      </div>
-    </div>
-  </CyberFrame>
+  <div class="aspect-video overflow-hidden border border-border bg-surface-muted">
+    <img
+      :src="projectImage"
+      :alt="`Screenshot of ${projectName}`"
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
+      :class="focus === 'center' ? 'object-center' : 'object-top'"
+    />
+  </div>
 </template>

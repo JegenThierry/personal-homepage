@@ -1,15 +1,13 @@
-import { repository } from './repository'
-
 export interface Fact {
   label: string
   value: string
 }
 
-const country: Fact = { label: 'base', value: 'Luxembourg' }
-const languages: Fact = { label: 'languages', value: 'lu, de, fr, en' }
-const focus: Fact = { label: 'focus', value: 'web, tools, self-hosted' }
-const experience: Fact = { label: 'experience', value: '5+ years' }
-const fuel: Fact = { label: 'fuel', value: 'coffee' }
-const source: Fact = { label: 'source', value: repository.base }
-
-export const facts = [country, languages, focus, experience, fuel, source]
+export const facts: Fact[] = [
+  { label: 'role', value: 'full-stack developer' },
+  { label: 'based in', value: 'Germany, from Luxembourg' },
+  { label: 'speaks', value: 'lu, de, fr, en' },
+  { label: 'experience', value: '5+ years' },
+  { label: 'open to', value: 'freelance, open source, questions' },
+  { label: 'fuel', value: 'coffee' },
+]

@@ -1,5 +1,6 @@
 import centsibleScreenshot from '@/assets/images/centsible.png'
 import ytdlpScreenshot from '@/assets/images/yt-dlp-web.png'
+import sunflowerScreenshot from '@/assets/images/sunflower.png'
 import { Technologies } from './technologies'
 import { repository } from './repository'
 
@@ -17,6 +18,7 @@ export interface Project {
   links: ProjectLink[]
   period: string
   screenshot?: string
+  screenshotFocus?: 'top' | 'center'
 }
 
 const liquid: Project = {
@@ -91,12 +93,14 @@ const playgrounds: Project = {
     { label: 'easter', href: 'https://easter.thierry.beer' },
     { label: 'birthday', href: 'https://birthday.thierry.beer' },
   ],
+  screenshot: sunflowerScreenshot,
+  screenshotFocus: 'center',
 }
 
 export const projects: Project[] = [
-  liquid,
   centsible,
   ytDlpWeb,
   playgrounds,
+  liquid,
   protonAuthenticatorToBitwarden,
 ]

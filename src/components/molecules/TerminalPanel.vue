@@ -1,33 +1,22 @@
 <script setup lang="ts">
-import CyberFrame from '@/components/atoms/CyberFrame.vue'
-
-interface ReadoutLine {
-  key: string
-  value: string
-}
+import type { Fact } from '@/data/facts'
 
 defineProps<{
-  title: string
-  lines: ReadoutLine[]
+  command: string
+  lines: Fact[]
 }>()
 </script>
 
 <template>
-  <CyberFrame>
-    <div class="relative flex flex-col gap-3 p-5">
-      <p class="text-mono-meta text-foreground-subtle">
-        {{ title }}
-      </p>
-      <dl class="flex flex-col gap-2 font-mono text-sm">
-        <div v-for="line in lines" :key="line.key" class="flex items-baseline gap-2">
-          <dt class="shrink-0 text-brand-primary">
-            <span aria-hidden="true">&gt; </span>{{ line.key }}:
-          </dt>
-          <dd class="uppercase tracking-wider text-foreground-muted">
-            {{ line.value }}
-          </dd>
-        </div>
-      </dl>
-    </div>
-  </CyberFrame>
+  <figure class="border border-border bg-surface-raised p-5 sm:p-6">
+    <figcaption class="text-code text-foreground-subtle">
+      <span aria-hidden="true" class="text-brand-primary">$ </span>{{ command }}
+    </figcaption>
+    <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-code">
+      <template v-for="line in lines" :key="line.label">
+        <dt class="text-foreground-subtle">{{ line.label }}</dt>
+        <dd class="text-foreground">{{ line.value }}</dd>
+      </template>
+    </dl>
+  </figure>
 </template>
