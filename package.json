@@ -38,7 +38,7 @@
     "oxfmt": "0.84.0",
     "oxlint": "1.98.0",
     "typescript": "6.0.3",
-    "vite": "8.4.4",
+    "vite": "8.4.6",
     "vite-plugin-vue-devtools": "8.2.1",
     "vue-eslint-parser": "10.5.1",
     "vue-tsc": "3.4.4"
