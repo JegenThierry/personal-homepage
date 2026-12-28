@@ -4,6 +4,8 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    assignees:
+      - "JegenThierry"
     ignore:
       - dependency-name: "typescript"
         versions:
@@ -18,3 +20,5 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    assignees:
+      - "JegenThierry"
